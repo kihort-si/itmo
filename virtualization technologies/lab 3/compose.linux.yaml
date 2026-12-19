@@ -1,0 +1,11 @@
+# Использовать ТОЛЬКО на Linux: docker compose -f compose.yaml -f compose.linux.yaml up -d --build
+services:
+  web:
+    volumes:
+      - /home/www/html:/usr/share/nginx/html:ro
+  db:
+    volumes:
+      - /home/DB:/var/lib/mysql
+  nextcloud:
+    volumes:
+      - /home/www/NextCloud:/var/www/html

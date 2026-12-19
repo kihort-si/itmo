@@ -1,0 +1,4 @@
+port=8088 user=vasilev: authenticated, WebDAV HTTP 207
+port=8088 user=admakin: authenticated, WebDAV HTTP 207
+port=2022 user=vasilev: authenticated, WebDAV HTTP 207
+port=2022 user=admakin: authenticated, WebDAV HTTP 207

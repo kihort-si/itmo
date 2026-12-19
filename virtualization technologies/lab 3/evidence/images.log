@@ -1,0 +1,6 @@
+[nginx:stable-alpine] arm64 [nginx@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a]
+[mariadb:11.4] arm64 [mariadb@sha256:5e73baf8179b29f115101bb102763a47a017361f3e9792daccba6646c3ab1532]
+[nextcloud:33-apache] arm64 [nextcloud@sha256:31dea97f55a09d2746c8e559be658a9df8152f16f6ab233c31c3c017105a2240]
+[portainer/portainer-ce:lts] arm64 [portainer/portainer-ce@sha256:3609c307943bca8e5c492f69ddd6965df177208b50678a4cff28391c8dd4e96e]
+[cnrock/2048:1.30.4] arm64 [cnrock/2048@sha256:1eba4c2d10140870782701b5379030611ee627615c6ad576fadb06020d67c611]
+[joweisberg/phpvirtualbox:latest] arm64 [joweisberg/phpvirtualbox@sha256:19ff001afc8f517e989c66bc3f02266829a27a7ff9b043d81e2d7f9d83e1c3f4]

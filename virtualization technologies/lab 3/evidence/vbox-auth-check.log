@@ -1,0 +1,6 @@
+17.11.2026: host-wide web-service authentication changed to VBoxAuthSimple with explicit user approval.
+SOAP user: lab3-vasilev. Random password kept in .env.vbox, not recorded here.
+SOAP login OK
+VirtualBox version: 7.2.18
+Machine list received
+SOAP logoff OK

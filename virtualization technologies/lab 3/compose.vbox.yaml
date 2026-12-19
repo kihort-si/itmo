@@ -1,0 +1,16 @@
+# Запуск: docker compose --env-file .env --env-file .env.vbox -f compose.yaml -f compose.vbox.yaml up -d phpvirtualbox
+services:
+  phpvirtualbox:
+    image: lab3-phpvirtualbox:arm-fix
+    build: ./phpvirtualbox
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      TZ: Europe/Moscow
+      ID_HOSTPORT: ${VBOX_HOSTPORT:-host.docker.internal:18083}
+      ID_NAME: Vasilev-VirtualBox
+      ID_USER: ${VBOX_USER:?Set VBOX_USER in .env.vbox}
+      ID_PW: ${VBOX_PASSWORD:?Set VBOX_PASSWORD in .env.vbox}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

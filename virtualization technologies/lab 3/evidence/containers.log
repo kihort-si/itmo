@@ -1,0 +1,7 @@
+NAME                       IMAGE                        COMMAND                  SERVICE     CREATED             STATUS                       PORTS
+vasilev-lab3-db-1          mariadb:11.4                 "docker-entrypoint.s…"   db          About an hour ago   Up About an hour (healthy)   127.0.0.1:3306->3306/tcp
+vasilev-lab3-game-1        cnrock/2048:1.30.4           "nginx -g 'daemon of…"   game        About an hour ago   Up About an hour             127.0.0.1:8084->80/tcp
+vasilev-lab3-nextcloud-1   nextcloud:33-apache          "/entrypoint.sh apac…"   nextcloud   About an hour ago   Up About a minute            127.0.0.1:8088->80/tcp
+vasilev-lab3-portainer-1   portainer/portainer-ce:lts   "/portainer"             portainer   About an hour ago   Up About an hour             127.0.0.1:9443->9443/tcp
+vasilev-lab3-proxy-1       nginx:stable-alpine          "/docker-entrypoint.…"   proxy       About an hour ago   Up About a minute            127.0.0.1:2022->80/tcp
+vasilev-lab3-web-1         replace_me/lab3-web:1.0      "/docker-entrypoint.…"   web         About an hour ago   Up About an hour             127.0.0.1:8080->8080/tcp

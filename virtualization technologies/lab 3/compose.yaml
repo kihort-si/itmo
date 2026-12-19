@@ -1,0 +1,85 @@
+name: vasilev-lab3
+services:
+  web:
+    image: ${DOCKERHUB_USER:-replace_me}/lab3-web:1.0
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ${WEB_DATA:-./data/html}:/usr/share/nginx/html:ro
+    restart: unless-stopped
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run scripts/setup.sh}
+      MARIADB_DATABASE: ${DB_NAME:-vasilev}
+      MARIADB_USER: ${DB_USER:-nextcloud}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Run scripts/setup.sh}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ${DB_DATA:-./data/DB}:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [backend]
+    restart: unless-stopped
+  nextcloud:
+    image: nextcloud:33-apache
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: ${DB_NAME:-vasilev}
+      MYSQL_USER: ${DB_USER:-nextcloud}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run scripts/setup.sh}
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER:-vasilev}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD:?Run scripts/setup.sh}
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1 localhost:2022 localhost:8088 127.0.0.1:2022 127.0.0.1:8088"
+      TRUSTED_PROXIES: "172.29.33.254"
+    volumes:
+      - ${NEXTCLOUD_DATA:-./data/NextCloud}:/var/www/html
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+    restart: unless-stopped
+  proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:2022:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [nextcloud]
+    networks:
+      frontend:
+        ipv4_address: 172.29.33.254
+    restart: unless-stopped
+  portainer:
+    image: portainer/portainer-ce:lts
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    restart: unless-stopped
+  hello:
+    image: hello-vasilev:1.0
+    build: ./hello
+    profiles: [demo]
+  game:
+    image: cnrock/2048:1.30.4
+    ports:
+      - "127.0.0.1:8084:80"
+    profiles: [demo]
+networks:
+  frontend:
+    ipam:
+      config:
+        - subnet: 172.29.33.0/24
+  backend:
+volumes:
+  portainer_data:

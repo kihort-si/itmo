@@ -1,0 +1,63 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 562B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 302B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/nginx:stable-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 51B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/nginx:stable-alpine@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a
+#6 resolve docker.io/library/nginx:stable-alpine@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a done
+#6 DONE 0.0s
+
+#7 [2/4] WORKDIR /usr/share/nginx/html
+#7 CACHED
+
+#8 [3/4] COPY default.conf /etc/nginx/conf.d/default.conf
+#8 CACHED
+
+#9 [4/4] COPY index.html ./index.html
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:98f786ff7412ab24f94fe5fd180ed5be1443d4a66ce569c7ffda9cde398f7247 done
+#10 exporting config sha256:9481fab42d572be60decd2e0b5756a19ab8bf2fa74eb6d7fe2c916c2b2234dd0 done
+#10 exporting attestation manifest sha256:199f8c0c71b568b42418c28e99d9235d54f467d9966e91e99324923cfb40eca9 done
+#10 exporting manifest list sha256:59d81a607ed660a1051003646c368a70ea3f1cf3b6a5905bc2582369a957bf34 done
+#10 naming to docker.io/replace_me/lab3-web:1.0 done
+#10 unpacking to docker.io/replace_me/lab3-web:1.0 done
+#10 DONE 0.0s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ replace_me/lab3-web:1.0  Built
+ Network vasilev-lab3_default  Creating
+ Network vasilev-lab3_default  Created
+ Network vasilev-lab3_backend  Creating
+ Network vasilev-lab3_backend  Created
+ Volume vasilev-lab3_portainer_data  Creating
+ Volume vasilev-lab3_portainer_data  Created
+ Container vasilev-lab3-db-1  Creating
+ Container vasilev-lab3-web-1  Creating
+ Container vasilev-lab3-portainer-1  Creating
+ Container vasilev-lab3-web-1  Created
+ Container vasilev-lab3-db-1  Created
+ Container vasilev-lab3-portainer-1  Created
+ Container vasilev-lab3-db-1  Starting
+ Container vasilev-lab3-portainer-1  Starting
+ Container vasilev-lab3-web-1  Starting
+ Container vasilev-lab3-portainer-1  Started
+ Container vasilev-lab3-db-1  Started
+ Container vasilev-lab3-web-1  Started
