@@ -1,0 +1,51 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" external-system-id="GRADLE" name="Gradle : lab2 : organizations.war (exploded)">
+    <output-path>$PROJECT_DIR$/build/libs/exploded/organizations.war</output-path>
+    <properties id="gradle-properties">
+      <options external-project-path="$PROJECT_DIR$">
+        <buildTaskPath>:war_exploded</buildTaskPath>
+        <cleanTaskPath>:cleanWar_exploded</cleanTaskPath>
+        <manifest>TWFuaWZlc3QtVmVyc2lvbjogMS4wDQoNCg==</manifest>
+      </options>
+    </properties>
+    <root id="root">
+      <element id="directory" name="META-INF">
+        <element id="file-copy" path="$PROJECT_DIR$/build/libs/exploded/organizations.war/META-INF/MANIFEST.MF" />
+      </element>
+      <element id="javaee-facet-resources" facet="organizations-service.main/web/Web Gradle : organizations.war" />
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="organizations-service.main" />
+          <element id="dir-copy" path="$PROJECT_DIR$/build/resources/main" />
+        </element>
+        <element id="directory" name="lib">
+          <element id="library" level="project" name="Gradle: org.springframework:spring-webmvc:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-jdbc:6.2.11" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.18.3" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.3" />
+          <element id="library" level="project" name="Gradle: org.flywaydb:flyway-database-postgresql:11.8.2" />
+          <element id="library" level="project" name="Gradle: org.flywaydb:flyway-core:11.8.2" />
+          <element id="library" level="project" name="Gradle: com.zaxxer:HikariCP:5.1.0" />
+          <element id="library" level="project" name="Gradle: org.postgresql:postgresql:42.7.7" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-context:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-aop:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-web:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-beans:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-expression:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-core:6.2.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-tx:6.2.11" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.jackson.core:jackson-databind:2.18.3" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.jackson.core:jackson-core:2.18.3" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.jackson.core:jackson-annotations:2.18.3" />
+          <element id="library" level="project" name="Gradle: com.fasterxml.woodstox:woodstox-core:7.0.0" />
+          <element id="library" level="project" name="Gradle: org.codehaus.woodstox:stax2-api:4.2.2" />
+          <element id="library" level="project" name="Gradle: org.slf4j:slf4j-api:1.7.36" />
+          <element id="library" level="project" name="Gradle: io.micrometer:micrometer-observation:1.14.11" />
+          <element id="library" level="project" name="Gradle: org.springframework:spring-jcl:6.2.11" />
+          <element id="library" level="project" name="Gradle: io.micrometer:micrometer-commons:1.14.11" />
+          <element id="library" level="project" name="Gradle: org.checkerframework:checker-qual:3.49.3" />
+        </element>
+      </element>
+    </root>
+  </artifact>
+</component>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/organizations-service.iml" filepath="$PROJECT_DIR$/.idea/modules/organizations-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/organizations-service.integrationTest.iml" filepath="$PROJECT_DIR$/.idea/modules/organizations-service.integrationTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/organizations-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/organizations-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/organizations-service.test.iml" filepath="$PROJECT_DIR$/.idea/modules/organizations-service.test.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: org.flywaydb:flyway-database-postgresql:11.8.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.flywaydb" artifactId="flyway-database-postgresql" version="11.8.2" baseVersion="11.8.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.flywaydb/flyway-database-postgresql/11.8.2/ecd14631d587d92e2310dd0e97f0dee8d0190b44/flyway-database-postgresql-11.8.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.flywaydb/flyway-database-postgresql/11.8.2/f214533ff0a4741abd8606536c51db8449038528/flyway-database-postgresql-11.8.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

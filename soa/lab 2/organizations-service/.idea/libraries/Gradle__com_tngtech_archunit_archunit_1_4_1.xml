@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: com.tngtech.archunit:archunit:1.4.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.tngtech.archunit" artifactId="archunit" version="1.4.1" baseVersion="1.4.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.tngtech.archunit/archunit/1.4.1/6ba9a48e48eb3f1fc3223fae073afad29774894e/archunit-1.4.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.tngtech.archunit/archunit/1.4.1/99179eea15e8e626496c68692018595751c6b84c/archunit-1.4.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

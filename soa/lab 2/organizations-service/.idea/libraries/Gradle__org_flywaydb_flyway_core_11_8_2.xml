@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: org.flywaydb:flyway-core:11.8.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.flywaydb" artifactId="flyway-core" version="11.8.2" baseVersion="11.8.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.flywaydb/flyway-core/11.8.2/f16b66204a4d67abd016b6a67ee11a7c36932e24/flyway-core-11.8.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.flywaydb/flyway-core/11.8.2/ab7a5ad6a02915d7d3c6a7cb12d7f629c9b3125a/flyway-core-11.8.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
