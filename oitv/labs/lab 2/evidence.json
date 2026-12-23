@@ -1,0 +1,77 @@
+{
+  "student_id": "366389",
+  "run_id": "before-mxuqpmv4-0e05f1",
+  "first_error_time_utc": "2026-12-19T18:15:40.357Z",
+  "users_affected": 100,
+  "failing_service": "orders",
+  "root_cause_class": "db_connection_pool",
+  "key_metric": {
+    "query": "max_over_time(db_pool_waiting{job=\"orders\"}[177s])",
+    "peak_value": 104.0
+  },
+  "trap_class": "log_time_offset",
+  "trace_ids": [
+    "42130335b94373c46c7c162fa5624691",
+    "fb38c40916f6809b961e14f76a1c59d5",
+    "e4e39b0bfb98cbfafd050fc43bda007a"
+  ],
+  "changes": [
+    {
+      "what": ".env: ORDERS_DB_POOL_MAX",
+      "old": "5",
+      "new": "32"
+    },
+    {
+      "what": ".env: ORDERS_TZ",
+      "old": "Asia/Kolkata",
+      "new": "UTC"
+    },
+    {
+      "what": ".env: ORDERS_LOG_TIME_MODE",
+      "old": "local_naive",
+      "new": "utc_iso"
+    },
+    {
+      "what": "config/ts.lua: timestamp return code",
+      "old": "2 (timestamp ignored)",
+      "new": "1 (timestamp replaced); reject naive timestamps"
+    },
+    {
+      "what": "docker-compose.yml: fluent-bit TZ",
+      "old": "implicit",
+      "new": "UTC"
+    },
+    {
+      "what": ".env: USER_REPORT_SCORE_CACHE",
+      "old": "0 / отсутствует",
+      "new": "1"
+    },
+    {
+      "what": "config/db/10-score-cache.sql: user_report",
+      "old": "повторный расчёт неизменяемого score при каждом cache miss",
+      "new": "точный score кэшируется по uid; orders_count остаётся текущим; для остальных uid сохранён исходный расчёт"
+    }
+  ],
+  "_allowed": {
+    "failing_service": [
+      "gateway",
+      "orders",
+      "payments",
+      "postgres",
+      "redis"
+    ],
+    "root_cause_class": [
+      "db_connection_pool",
+      "memory_limit_oom",
+      "missing_db_index",
+      "retry_amplification",
+      "cache_eviction"
+    ],
+    "trap_class": [
+      "log_time_offset",
+      "trace_context_lost",
+      "trace_sampling",
+      "metric_scrape_gap"
+    ]
+  }
+}

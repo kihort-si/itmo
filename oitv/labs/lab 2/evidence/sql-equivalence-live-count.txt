@@ -1,0 +1,4 @@
+BEGIN
+DO
+NOTICE:  PASS: orders_count changes after INSERT; score remains equal to reference
+ROLLBACK

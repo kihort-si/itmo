@@ -1,0 +1,15 @@
+{
+  "phase": "after",
+  "run_id": "after-mxur46zu-1e4387",
+  "trace_ids": [
+    "21166b68c6b8c0dda4e4788689b459d7",
+    "6047ca97ef96520b6f595dc1648ed3c8",
+    "adfb499f0de3d163c9b612d38a8a8a9d"
+  ],
+  "gateway_errors": 0,
+  "users_affected_from_logs": 0,
+  "first_error_log": null,
+  "key_metric_query": "max_over_time(db_pool_waiting{job=\"orders\"}[176s])",
+  "key_metric_peak": 0.0,
+  "metric_query_time": "2026-12-19T18:29:27.000Z"
+}

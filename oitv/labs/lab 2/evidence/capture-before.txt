@@ -1,0 +1,39 @@
+{
+  "phase": "before",
+  "run_id": "before-mxuqpmv4-0e05f1",
+  "trace_ids": [
+    "42130335b94373c46c7c162fa5624691",
+    "fb38c40916f6809b961e14f76a1c59d5",
+    "e4e39b0bfb98cbfafd050fc43bda007a"
+  ],
+  "gateway_errors": 3422,
+  "users_affected_from_logs": 100,
+  "first_error_log": {
+    "trace_id": "abc43d99944a81510435a47734b77149",
+    "gl2_accounted_message_size": 320,
+    "method": "GET",
+    "span_id": "f067317e972ccb36",
+    "gl2_remote_ip": "172.23.0.12",
+    "gl2_remote_port": 45480,
+    "streams": [
+      "000000000000000000000001"
+    ],
+    "log_level": "info",
+    "gl2_message_id": "01MA7R8HJ50000866CR446QP7B",
+    "source": "gateway",
+    "message": "request",
+    "gl2_source_input": "6b26c96109bed24c5605ea9c",
+    "duration_ms": 2005,
+    "path": "/api/users/98/stats",
+    "user_id": 98,
+    "gl2_source_node": "a8395d0f-fe45-4267-9475-85c4d31b5759",
+    "_id": "32eebb11-fbd8-11f1-b70a-76b4b075f1e1",
+    "request_id": "58bf9feb-e865-47f7-822e-78954f861040",
+    "timestamp": "2026-12-19T18:15:40.357Z",
+    "ts": "2026-12-19T18:15:40.357Z",
+    "status": 503
+  },
+  "key_metric_query": "max_over_time(db_pool_waiting{job=\"orders\"}[177s])",
+  "key_metric_peak": 104.0,
+  "metric_query_time": "2026-12-19T18:18:08.000Z"
+}

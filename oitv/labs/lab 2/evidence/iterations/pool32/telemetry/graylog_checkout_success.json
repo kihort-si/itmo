@@ -1,0 +1,43 @@
+{
+  "query": "source:gateway AND path:\"/api/checkout\" AND status:201",
+  "built_query": "source:gateway AND path:\"/api/checkout\" AND status:201",
+  "used_indices": [],
+  "messages": [
+    {
+      "highlight_ranges": {},
+      "message": {
+        "trace_id": "db9649591e4b671dcb365e1d5829551a",
+        "gl2_accounted_message_size": 315,
+        "method": "POST",
+        "span_id": "3c5741c94b601ade",
+        "gl2_remote_ip": "172.23.0.12",
+        "gl2_remote_port": 44362,
+        "streams": [
+          "000000000000000000000001"
+        ],
+        "log_level": "info",
+        "gl2_message_id": "01MA7RGYEB0003WEJDX6PWM4C0",
+        "source": "gateway",
+        "message": "request",
+        "gl2_source_input": "6b26c96109bed24c5605ea9c",
+        "duration_ms": 806,
+        "path": "/api/checkout",
+        "user_id": 80,
+        "gl2_source_node": "a8395d0f-fe45-4267-9475-85c4d31b5759",
+        "_id": "d6d75523-fbd8-11f1-b70a-76b4b075f1e1",
+        "request_id": "ba55224a-9130-45e2-a091-c19903f0321e",
+        "timestamp": "2026-12-19T18:20:15.691Z",
+        "ts": "2026-12-19T18:20:15.692Z",
+        "status": 201
+      },
+      "index": "graylog_0",
+      "decoration_stats": null
+    }
+  ],
+  "fields": [],
+  "time": 12,
+  "total_results": 2111,
+  "from": "2026-12-19T18:20:12.000Z",
+  "to": "2026-12-19T18:23:08.000Z",
+  "decoration_stats": null
+}

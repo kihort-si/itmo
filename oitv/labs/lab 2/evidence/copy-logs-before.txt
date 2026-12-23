@@ -1,0 +1,2 @@
+ lab2-orders-1 copy lab2-orders-1:/logs to evidence/raw-before Copying
+ lab2-orders-1 copy lab2-orders-1:/logs to evidence/raw-before Copied

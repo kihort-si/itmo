@@ -1,0 +1,14 @@
+{
+  "phase": "after",
+  "run_id": "after-mxuqw2of-cb8dbd",
+  "seed_tag": "f7788b95a7b7a5a1",
+  "n_total": 5599,
+  "n_5xx": 410,
+  "users_affected": 99,
+  "first_5xx_utc": "2026-12-19T18:22:20Z",
+  "start_utc": "2026-12-19T18:20:14Z",
+  "end_utc": "2026-12-19T18:22:58Z",
+  "burst_start_utc": "2026-12-19T18:20:36Z",
+  "p95_ms": 4001,
+  "sig": "68e65682e53ea35c71d721cfcf652b5e5cff0a5f8230a15c23460aab5078f9f3"
+}

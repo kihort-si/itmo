@@ -1,0 +1,96 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.06kB done
+#1 DONE 0.0s
+
+#2 [orders internal] load build definition from Dockerfile
+#2 transferring dockerfile: 241B done
+#2 DONE 0.0s
+
+#3 [postgres internal] load build definition from Dockerfile
+#3 transferring dockerfile: 330B done
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [postgres internal] load metadata for docker.io/library/postgres:16.4-alpine
+#5 DONE 0.2s
+
+#6 [postgres internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [orders internal] load metadata for docker.io/library/node:20-alpine
+#7 ...
+
+#8 [postgres internal] load build context
+#8 transferring context: 1.38kB done
+#8 DONE 0.0s
+
+#9 [postgres 1/3] FROM docker.io/library/postgres:16.4-alpine@sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c
+#9 resolve docker.io/library/postgres:16.4-alpine@sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c 0.0s done
+#9 DONE 0.1s
+
+#10 [postgres 2/3] COPY --chmod=0644 00-init.sh /docker-entrypoint-initdb.d/00-init.sh
+#10 DONE 0.0s
+
+#11 [postgres 3/3] COPY --chmod=0644 init.sql /sql/init.sql
+#11 DONE 0.0s
+
+#12 [postgres] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:6240e4e09600b5c718b17d1f8066c9c6bde1b5adbdee8ecf1677b7ceba4076e4 done
+#12 exporting config sha256:02e4aa886b8b5cf63f46a2cde2f86206b41271db0586dc1df08e85fcaca4af9d done
+#12 exporting attestation manifest sha256:6e068d9576b00180aaf14bec27b7e93c924cebd77fba990058686dbc579a1abc done
+#12 exporting manifest list sha256:a50bf4acc47b84f7b67a860ecc4d0e364d02ea963892222306508281a88fe4d1 done
+#12 naming to docker.io/library/lab2-postgres:16.4-local done
+#12 unpacking to docker.io/library/lab2-postgres:16.4-local 0.0s done
+#12 DONE 0.1s
+
+#13 [postgres] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#7 [orders internal] load metadata for docker.io/library/node:20-alpine
+#7 DONE 2.1s
+
+#14 [orders internal] load .dockerignore
+#14 transferring context: 53B done
+#14 DONE 0.0s
+
+#15 [orders internal] load build context
+#15 transferring context: 579B done
+#15 DONE 0.0s
+
+#16 [orders 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#16 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#16 DONE 0.0s
+
+#17 [orders 5/6] RUN npm ci --omit=dev
+#17 CACHED
+
+#18 [orders 3/6] WORKDIR /app
+#18 CACHED
+
+#19 [orders 4/6] COPY package.json package-lock.json ./
+#19 CACHED
+
+#20 [orders 2/6] RUN apk add --no-cache tzdata
+#20 CACHED
+
+#21 [orders 6/6] COPY . .
+#21 CACHED
+
+#22 [orders] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:568549fbb4e6d38bba9dab6428efaccf4303f8a36836d03c19ba1f048cf9e177 done
+#22 exporting config sha256:335ae92c8c8ef56a5f9da8704906b9a07041bc23381739168647b892cfd1d98b done
+#22 exporting attestation manifest sha256:2d90c7a333bc5edf869ccb0b34cf408347b0cae75a3f04d599da51507d74ee6c 0.0s done
+#22 exporting manifest list sha256:1c4121cbe0c8645408a20921479ca35965aaf55fbfc5338972910c1bc7410ddb done
+#22 naming to docker.io/library/lab2-app:local done
+#22 unpacking to docker.io/library/lab2-app:local done
+#22 DONE 0.1s
+
+#23 [orders] resolving provenance for metadata file
+#23 DONE 0.0s
+ lab2-postgres:16.4-local  Built
+ lab2-app:local  Built

@@ -1,0 +1,12 @@
+{
+  "data": [
+    "jaeger-all-in-one",
+    "gateway",
+    "orders",
+    "payments"
+  ],
+  "total": 4,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

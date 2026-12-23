@@ -1,0 +1,2225 @@
+{
+  "data": [
+    {
+      "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+      "spans": [
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "daa6a533fa000754",
+          "operationName": "middleware - query",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794034000,
+          "duration": 67,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "query"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "0bb6ec56e1d16620",
+          "operationName": "middleware - expressInit",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794034000,
+          "duration": 72,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "expressInit"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "498c2747ef376a8e",
+          "operationName": "middleware - jsonParser",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794034000,
+          "duration": 777,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "jsonParser"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "4605ffc10219d156",
+          "operationName": "middleware - middleware",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794035000,
+          "duration": 50,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "d746a126729f494f",
+          "operationName": "middleware - <anonymous>",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794035000,
+          "duration": 91,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "<anonymous>"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "597a8bf911aab074",
+          "operationName": "request handler - /api/checkout",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794035000,
+          "duration": 3,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/checkout"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "/api/checkout"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "request_handler"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "248f774eb20db950",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 114,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 30000
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "40378dadfb0dd012",
+          "operationName": "pg.query:BEGIN shop",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 477,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "BEGIN"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "b299a813b9b825e0",
+          "operationName": "pg.query:INSERT shop",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794040000,
+          "duration": 1000,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO orders (user_id, item, amount, status) VALUES ($1, $2, $3, 'pending') RETURNING id"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "85b5c984b00a6119",
+          "operationName": "middleware - query",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 48,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "query"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "3f7f4425327e9dbf",
+          "operationName": "middleware - expressInit",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 55,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "expressInit"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "b33bfd4d47ba8ddc",
+          "operationName": "middleware - middleware",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 25,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "bd7296933e931b88",
+          "operationName": "request handler - /orders",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 2,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/orders"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "/orders"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "request_handler"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "0f4f6e041aaf564f",
+          "operationName": "middleware - jsonParser",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794039000,
+          "duration": 474,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "jsonParser"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "3d14899db4462249",
+          "operationName": "middleware - query",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "5e6da7e1ad8401d5"
+            }
+          ],
+          "startTime": 1797704794544000,
+          "duration": 33,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "query"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "1ba04b257f5697a1",
+          "operationName": "middleware - expressInit",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "5e6da7e1ad8401d5"
+            }
+          ],
+          "startTime": 1797704794544000,
+          "duration": 43,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "expressInit"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "ccaf09503e82671a",
+          "operationName": "middleware - jsonParser",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "5e6da7e1ad8401d5"
+            }
+          ],
+          "startTime": 1797704794544000,
+          "duration": 352,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "jsonParser"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "8dfe08ffc23696e2",
+          "operationName": "middleware - middleware",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "5e6da7e1ad8401d5"
+            }
+          ],
+          "startTime": 1797704794545000,
+          "duration": 47,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "middleware"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "6263a65b7965c9b2",
+          "operationName": "request handler - /charge",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "5e6da7e1ad8401d5"
+            }
+          ],
+          "startTime": 1797704794545000,
+          "duration": 7,
+          "tags": [
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/charge"
+            },
+            {
+              "key": "express.name",
+              "type": "string",
+              "value": "/charge"
+            },
+            {
+              "key": "express.type",
+              "type": "string",
+              "value": "request_handler"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "5e6da7e1ad8401d5",
+          "operationName": "POST /charge",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "0162ad5ae0d3c377"
+            }
+          ],
+          "startTime": 1797704794544000,
+          "duration": 177587,
+          "tags": [
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://payments:3003/charge"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "payments:3003"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "payments"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/charge"
+            },
+            {
+              "key": "http.request_content_length_uncompressed",
+              "type": "int64",
+              "value": 48
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "net.transport",
+              "type": "string",
+              "value": "ip_tcp"
+            },
+            {
+              "key": "net.host.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.7"
+            },
+            {
+              "key": "net.host.port",
+              "type": "int64",
+              "value": 3003
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.12"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 58226
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.status_text",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/charge"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p5",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "ab8b27c60748137a",
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "73a0a28b11ac1f91"
+            }
+          ],
+          "startTime": 1797704794035000,
+          "duration": 689380,
+          "tags": [
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://orders:3002/orders"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/orders"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "orders"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "orders:3002"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.23.0.12"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 3002
+            },
+            {
+              "key": "http.response_content_length_uncompressed",
+              "type": "int64",
+              "value": 36
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "http.status_text",
+              "type": "string",
+              "value": "CREATED"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "net.transport",
+              "type": "string",
+              "value": "ip_tcp"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p6",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "73a0a28b11ac1f91",
+          "operationName": "POST /api/checkout",
+          "references": [],
+          "startTime": 1797704794034000,
+          "duration": 691642,
+          "tags": [
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://gateway:3001/api/checkout"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "gateway:3001"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "gateway"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/api/checkout"
+            },
+            {
+              "key": "http.request_content_length_uncompressed",
+              "type": "int64",
+              "value": 44
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "net.transport",
+              "type": "string",
+              "value": "ip_tcp"
+            },
+            {
+              "key": "net.host.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.15"
+            },
+            {
+              "key": "net.host.port",
+              "type": "int64",
+              "value": 3001
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.16"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 40178
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "http.status_text",
+              "type": "string",
+              "value": "CREATED"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/checkout"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p6",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "0162ad5ae0d3c377",
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794543000,
+          "duration": 179182,
+          "tags": [
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://payments:3003/charge"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/charge"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "payments"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "payments:3003"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.23.0.7"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 3003
+            },
+            {
+              "key": "http.response_content_length_uncompressed",
+              "type": "int64",
+              "value": 66
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.status_text",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "net.transport",
+              "type": "string",
+              "value": "ip_tcp"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p7",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "f63688445a14a0e3",
+          "operationName": "pg.query:COMMIT shop",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794542000,
+          "duration": 880,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "COMMIT"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "febbfea7b9135324",
+          "operationName": "POST /orders",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "ab8b27c60748137a"
+            }
+          ],
+          "startTime": 1797704794037000,
+          "duration": 687617,
+          "tags": [
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://orders:3002/orders"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "orders:3002"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "orders"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/orders"
+            },
+            {
+              "key": "http.request_content_length_uncompressed",
+              "type": "int64",
+              "value": 44
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "net.transport",
+              "type": "string",
+              "value": "ip_tcp"
+            },
+            {
+              "key": "net.host.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.12"
+            },
+            {
+              "key": "net.host.port",
+              "type": "int64",
+              "value": 3002
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "::ffff:172.23.0.15"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 33910
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "http.status_text",
+              "type": "string",
+              "value": "CREATED"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/orders"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p7",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -1.118438ms"
+          ]
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "f448bc8de522ddeb",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794722000,
+          "duration": 48,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 30000
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+          "spanID": "7eeb4edf64bebbfe",
+          "operationName": "pg.query:UPDATE shop",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "adfb499f0de3d163c9b612d38a8a8a9d",
+              "spanID": "febbfea7b9135324"
+            }
+          ],
+          "startTime": 1797704794722000,
+          "duration": 1534,
+          "tags": [
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "shop"
+            },
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "postgresql://postgres:5432/shop"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "app"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "UPDATE orders SET status = 'paid' WHERE id = $1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "gateway",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "3185145f5fcd"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-express"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.43.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/gateway/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/gateway/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "orders",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "21f332dceb2c"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.43.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/orders/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/orders/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p3": {
+          "serviceName": "orders",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "21f332dceb2c"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-express"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.43.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/orders/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/orders/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p4": {
+          "serviceName": "payments",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "cdc1b8b35380"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-express"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.43.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/payments/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/payments/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p5": {
+          "serviceName": "payments",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "cdc1b8b35380"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-http"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.53.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/payments/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/payments/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p6": {
+          "serviceName": "gateway",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "3185145f5fcd"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-http"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.53.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/gateway/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/gateway/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        },
+        "p7": {
+          "serviceName": "orders",
+          "tags": [
+            {
+              "key": "deployment.environment",
+              "type": "string",
+              "value": "lab2"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "arm64"
+            },
+            {
+              "key": "host.name",
+              "type": "string",
+              "value": "21f332dceb2c"
+            },
+            {
+              "key": "otel.library.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-http"
+            },
+            {
+              "key": "otel.library.version",
+              "type": "string",
+              "value": "0.53.0"
+            },
+            {
+              "key": "process.command",
+              "type": "string",
+              "value": "/app/orders/index.js"
+            },
+            {
+              "key": "process.command_args",
+              "type": "string",
+              "value": "[\"/usr/local/bin/node\",\"/app/orders/index.js\"]"
+            },
+            {
+              "key": "process.executable.name",
+              "type": "string",
+              "value": "node"
+            },
+            {
+              "key": "process.executable.path",
+              "type": "string",
+              "value": "/usr/local/bin/node"
+            },
+            {
+              "key": "process.owner",
+              "type": "string",
+              "value": "root"
+            },
+            {
+              "key": "process.pid",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "20.20.2"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.26.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

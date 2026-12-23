@@ -1,0 +1,331 @@
+--- a/.env
++++ b/.env
+@@ -1,27 +1,29 @@
+-# stand configuration
+-COMPOSE_PROJECT_NAME=lab2
+-RUN_SEED=6367380229561081593
+-USERS=100
+-BASE_RPS=14
+-BURST_RPS=42
+-WARMUP_REQ=310
+-BURST_REQ=4956
+-TAIL_REQ=333
+-ORDERS_DB_POOL_MAX=5
+-ORDERS_MEM_LIMIT_MB=512
+-ORDERS_CACHE_TTL_SEC=60
+-DB_ROWS=50000
+-PAYMENTS_RETRY_MAX=1
+-PAYMENTS_RETRY_BACKOFF_MS=400
+-PAYMENTS_TIMEOUT_MS=2000
+-PAYMENTS_CONCURRENCY=48
+-REDIS_MAXMEMORY_MB=64
+-REDIS_POLICY=allkeys-lru
+-OTEL_TRACES_SAMPLER=parentbased_traceidratio
+-OTEL_TRACES_SAMPLER_ARG=1.0
+-GATEWAY_TZ=UTC
+-GATEWAY_LOG_TIME_MODE=utc_iso
+-ORDERS_TZ=Asia/Kolkata
+-ORDERS_LOG_TIME_MODE=local_naive
+-PAYMENTS_TZ=UTC
+-PAYMENTS_LOG_TIME_MODE=utc_iso
++# stand configuration
++COMPOSE_PROJECT_NAME=lab2
++RUN_SEED=6367380229561081593
++USERS=100
++BASE_RPS=14
++BURST_RPS=42
++WARMUP_REQ=310
++BURST_REQ=4956
++TAIL_REQ=333
++ORDERS_DB_POOL_MAX=32
++ORDERS_MEM_LIMIT_MB=512
++ORDERS_CACHE_TTL_SEC=60
++DB_ROWS=50000
++PAYMENTS_RETRY_MAX=1
++PAYMENTS_RETRY_BACKOFF_MS=400
++PAYMENTS_TIMEOUT_MS=2000
++PAYMENTS_CONCURRENCY=48
++REDIS_MAXMEMORY_MB=64
++REDIS_POLICY=allkeys-lru
++OTEL_TRACES_SAMPLER=parentbased_traceidratio
++OTEL_TRACES_SAMPLER_ARG=1.0
++GATEWAY_TZ=UTC
++GATEWAY_LOG_TIME_MODE=utc_iso
++ORDERS_TZ=UTC
++ORDERS_LOG_TIME_MODE=utc_iso
++PAYMENTS_TZ=UTC
++PAYMENTS_LOG_TIME_MODE=utc_iso
++
++USER_REPORT_SCORE_CACHE=1
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -99,7 +99,9 @@
+ 
+   # ---------------- данные ----------------
+   postgres:
+-    image: postgres:16.4-alpine
++    build:
++      context: ./config/db
++    image: lab2-postgres:16.4-local
+     cpus: 0.5
+     command: ["postgres", "-c", "max_parallel_workers_per_gather=0", "-c", "shared_buffers=256MB"]
+     environment:
+@@ -108,9 +110,6 @@
+       POSTGRES_DB: shop
+       DB_ROWS: ${DB_ROWS}
+       USERS: ${USERS}
+-    volumes:
+-      - ./config/db/00-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+-      - ./config/db/init.sql:/sql/init.sql:ro
+     healthcheck:
+       test: ["CMD-SHELL", "pg_isready -U app -d shop"]
+       interval: 5s
+@@ -132,6 +131,7 @@
+     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+     volumes:
+       - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
++      - ./config/alerts.yml:/etc/prometheus/alerts.yml:ro
+     ports: ["9090:9090"]
+     healthcheck:
+       test: ["CMD", "wget", "-qO-", "http://localhost:9090/-/healthy"]
+@@ -141,11 +141,10 @@
+ 
+   cadvisor:
+     image: gcr.io/cadvisor/cadvisor:v0.49.1
+-    command: ["-docker_only=true", "-housekeeping_interval=5s"]
++    command: ["-docker_only=false", "-housekeeping_interval=5s"]
+     privileged: true
+     volumes:
+       - /:/rootfs:ro
+-      - /var/run:/var/run:ro
+       - /sys:/sys:ro
+       - /var/lib/docker/:/var/lib/docker:ro
+       - /dev/disk/:/dev/disk:ro
+@@ -217,6 +216,8 @@
+ 
+   fluent-bit:
+     image: fluent/fluent-bit:3.0.7
++    environment:
++      TZ: UTC
+     volumes:
+       - ./config/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+       - ./config/parsers.conf:/fluent-bit/etc/parsers.conf:ro
+--- a/scripts/up.sh
++++ b/scripts/up.sh
+@@ -2,10 +2,27 @@
+ # Сборка и запуск стенда; ждёт готовности всех сервисов (первый запуск 5-10 минут: скачивание образов, наполнение БД).
+ cd "$(dirname "$0")/.." || exit 1
+ mkdir -p evidence
+-if ! docker compose up -d --build --wait --wait-timeout 900; then
++# All three app services share one image tag. Build it once to avoid concurrent
++# exports of the same tag in Compose Bake / Docker's containerd image store.
++if ! docker compose build orders postgres; then
++  echo "Не удалось собрать общий образ приложения" >&2
++  exit 1
++fi
++if ! docker compose up -d --no-build --wait --wait-timeout 900; then
+   echo "Стенд не поднялся. Диагностика: docker compose ps; docker compose logs <сервис>" >&2
+   docker compose ps
+   exit 1
+ fi
++# A failed first init can leave a healthy PostgreSQL cluster without the schema.
++# Recover only the missing schema; never reset an existing populated database.
++schema=$(docker compose exec -T postgres psql -U app -d shop -tAc "SELECT to_regclass('public.orders')") || exit 1
++if [ -z "$schema" ]; then
++  docker compose exec -T postgres bash /docker-entrypoint-initdb.d/00-init.sh || exit 1
++fi
++score_cache=$(sed -n 's/^USER_REPORT_SCORE_CACHE=//p' .env | tr -d '\r')
++if [ "$score_cache" = "1" ]; then
++  users=$(sed -n 's/^USERS=//p' .env | tr -d '\r')
++  docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -v users="$users" -U app -d shop -f /sql/10-score-cache.sql || exit 1
++fi
+ bash scripts/post_up.sh        # настройка интерфейса логов (зависит от стека)
+ echo "Стенд готов. Адреса интерфейсов: см. variant.md"
+--- a/scripts/collect.sh
++++ b/scripts/collect.sh
+@@ -12,7 +12,7 @@
+ sid=$(sed -n 's/.*"student_id": *"\([^"]*\)".*/\1/p' evidence.json | head -1)
+ out="submission_${sid:-student}.zip"
+ rm -f "$out"
+-items="evidence.json report.md evidence"
++items="evidence.json report.md evidence RUNBOOK.md docker-compose.yml .env config scripts app README.md variant.md"
+ [ -d screenshots ] && items="$items screenshots"
+ if command -v zip >/dev/null 2>&1; then zip -qr "$out" $items -x 'evidence/.gitkeep'
+ elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -c "$out" $items
+--- a/scripts/probe.sh
++++ b/scripts/probe.sh
+@@ -1,6 +1,19 @@
+ #!/usr/bin/env bash
+-# Печатает JSON с количеством данных в трёх источниках: логи (Graylog), трейсы (Jaeger), метрики (Prometheus).
+-logs=$(curl -s -u admin:admin -H 'Accept: application/json' 'http://localhost:9000/api/search/universal/relative?query=*&range=86400&limit=1' | sed -n 's/.*"total_results":\([0-9][0-9]*\).*/\1/p')
+-traces=$(curl -s 'http://localhost:16686/api/traces?service=gateway&limit=20' | grep -o '"traceID"' | wc -l | tr -d ' ')
+-metrics=$(curl -sG 'http://localhost:9090/api/v1/query' --data-urlencode 'query=sum(http_requests_total)' | grep -c '"value"')
+-echo "{\"logs\":${logs:-0},\"traces\":${traces:-0},\"metrics\":${metrics:-0}}"
++# Counts traces as objects, not occurrences of traceID in nested spans.
++python3 - <<'PY'
++import base64
++import json
++import urllib.request
++def get(url, auth=False):
++    headers={'Accept':'application/json'}
++    if auth:
++        headers['Authorization']='Basic '+base64.b64encode(b'admin:admin').decode()
++    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as r:
++        return json.load(r)
++logs=get('http://localhost:9000/api/search/universal/relative?query=*&range=86400&limit=1',True)
++traces=get('http://localhost:16686/api/traces?service=gateway&limit=20')
++metrics=get('http://localhost:9090/api/v1/query?query=sum(http_requests_total)')
++print(json.dumps({'logs':logs['total_results'],'logs_range_seconds':86400,
++ 'traces':len(traces.get('data') or []),'traces_sample_limit':20,
++ 'metrics':len(metrics['data']['result'])}))
++PY
+--- a/config/ts.lua
++++ b/config/ts.lua
+@@ -1,5 +1,11 @@
+ -- Время события из поля ts (ISO-8601).
+ function set_ts(tag, timestamp, record)
++  -- New events must be explicit UTC. Never silently treat a naive local time
++  -- as UTC; keep ingestion time and mark malformed legacy records instead.
++  if type(record["ts"]) ~= "string" or not string.match(record["ts"], "Z$") then
++    record["timestamp_parse_error"] = true
++    return 2, timestamp, record
++  end
+   local y, mo, d, h, mi, s, ms = string.match(record["ts"] or "", "^(%d+)-(%d+)-(%d+)T(%d+):(%d+):(%d+)%.?(%d*)")
+   if not y then
+     return 0, timestamp, record
+@@ -8,5 +14,6 @@
+                       hour = tonumber(h), min = tonumber(mi), sec = tonumber(s) })
+   local frac = 0
+   if ms ~= "" then frac = tonumber("0." .. ms) end
+-  return 2, t + frac, record
++  -- Fluent Bit: 1 replaces timestamp + record; 2 changes the record only.
++  return 1, t + frac, record
+ end
+--- a/config/prometheus.yml
++++ b/config/prometheus.yml
+@@ -1,17 +1,20 @@
+-global:
+-  scrape_interval: 5s
+-  evaluation_interval: 5s
+-
+-scrape_configs:
+-  - job_name: gateway
+-    static_configs: [{ targets: ['gateway:3001'] }]
+-  - job_name: orders
+-    static_configs: [{ targets: ['orders:3002'] }]
+-  - job_name: payments
+-    static_configs: [{ targets: ['payments:3003'] }]
+-  - job_name: cadvisor
+-    static_configs: [{ targets: ['cadvisor:8080'] }]
+-  - job_name: postgres
+-    static_configs: [{ targets: ['postgres-exporter:9187'] }]
+-  - job_name: redis
+-    static_configs: [{ targets: ['redis-exporter:9121'] }]
++global:
++  scrape_interval: 5s
++  evaluation_interval: 5s
++
++rule_files:
++  - /etc/prometheus/alerts.yml
++
++scrape_configs:
++  - job_name: gateway
++    static_configs: [{ targets: ['gateway:3001'] }]
++  - job_name: orders
++    static_configs: [{ targets: ['orders:3002'] }]
++  - job_name: payments
++    static_configs: [{ targets: ['payments:3003'] }]
++  - job_name: cadvisor
++    static_configs: [{ targets: ['cadvisor:8080'] }]
++  - job_name: postgres
++    static_configs: [{ targets: ['postgres-exporter:9187'] }]
++  - job_name: redis
++    static_configs: [{ targets: ['redis-exporter:9121'] }]
+--- /dev/null
++++ b/config/db/Dockerfile
+@@ -0,0 +1,6 @@
++FROM postgres:16.4-alpine
++# Image-local files avoid executable permission differences on macOS bind mounts.
++# The official entrypoint sources this non-executable .sh file with bash.
++COPY --chmod=0644 00-init.sh /docker-entrypoint-initdb.d/00-init.sh
++COPY --chmod=0644 init.sql /sql/init.sql
++COPY --chmod=0644 10-score-cache.sql /sql/10-score-cache.sql
+--- /dev/null
++++ b/config/db/10-score-cache.sql
+@@ -0,0 +1,27 @@
++\set ON_ERROR_STOP on
++-- score depends only on uid and constants; orders_count must remain live.
++-- Keep an exact reference implementation for validation and out-of-range users.
++CREATE OR REPLACE FUNCTION user_report_uncached(uid int)
++RETURNS TABLE (orders_count bigint, score bigint) AS $$
++  SELECT (SELECT count(*) FROM orders WHERE user_id = uid),
++         (SELECT count(*) FROM generate_series(1, 150000) g WHERE md5(g::text || uid::text) < '1')
++$$ LANGUAGE sql STABLE;
++
++CREATE TABLE IF NOT EXISTS user_report_scores (
++  user_id int PRIMARY KEY,
++  score bigint NOT NULL
++);
++
++INSERT INTO user_report_scores (user_id, score)
++SELECT u.uid, (SELECT score FROM user_report_uncached(u.uid))
++FROM generate_series(1, :users) AS u(uid)
++WHERE NOT EXISTS (SELECT 1 FROM user_report_scores s WHERE s.user_id = u.uid);
++
++CREATE OR REPLACE FUNCTION user_report(uid int)
++RETURNS TABLE (orders_count bigint, score bigint) AS $$
++  SELECT (SELECT count(*) FROM orders WHERE user_id = uid),
++         COALESCE((SELECT s.score FROM user_report_scores s WHERE s.user_id = uid),
++                  (SELECT count(*) FROM generate_series(1, 150000) g WHERE md5(g::text || uid::text) < '1'))
++$$ LANGUAGE sql STABLE;
++
++ANALYZE user_report_scores;
+--- /dev/null
++++ b/config/db/verify-score-cache.sql
+@@ -0,0 +1,22 @@
++\set ON_ERROR_STOP on
++BEGIN;
++DO $$
++DECLARE
++  old_count bigint;
++  old_score bigint;
++  actual record;
++  reference record;
++BEGIN
++  SELECT orders_count, score INTO old_count, old_score FROM user_report(1);
++  INSERT INTO orders(user_id,item,amount,status) VALUES(1,'sku-0',1,'paid');
++  SELECT * INTO actual FROM user_report(1);
++  SELECT * INTO reference FROM user_report_uncached(1);
++  IF actual.orders_count <> old_count + 1
++     OR actual.score <> old_score
++     OR actual.orders_count <> reference.orders_count
++     OR actual.score <> reference.score THEN
++    RAISE EXCEPTION 'score cache changed live report semantics';
++  END IF;
++  RAISE NOTICE 'PASS: orders_count changes after INSERT; score remains equal to reference';
++END $$;
++ROLLBACK;
+--- /dev/null
++++ b/config/alerts.yml
+@@ -0,0 +1,21 @@
++groups:
++  - name: lab2.orders
++    rules:
++      - alert: OrdersConnectionPoolSaturated
++        expr: |
++          db_pool_waiting{job="orders"} > 0
++          and on (job, instance)
++          (db_pool_in_use{job="orders"} / db_pool_max{job="orders"} >= 0.9)
++        for: 5s
++        labels:
++          severity: warning
++        annotations:
++          summary: "Orders: очередь при заполненном пуле PostgreSQL"
++          description: "{{ $labels.instance }}: ожидают {{ $value }} запросов"
++      - alert: GatewayServerErrors
++        expr: sum(rate(http_requests_total{service="gateway",status=~"5.."}[30s])) > 0.1
++        for: 10s
++        labels:
++          severity: critical
++        annotations:
++          summary: "Gateway: более 0.1 ответов 5xx в секунду"

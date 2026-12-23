@@ -1,0 +1,14 @@
+{
+  "phase": "after",
+  "run_id": "after-mxur46zu-1e4387",
+  "seed_tag": "f7788b95a7b7a5a1",
+  "n_total": 5599,
+  "n_5xx": 0,
+  "users_affected": 0,
+  "first_5xx_utc": "",
+  "start_utc": "2026-12-19T18:26:33Z",
+  "end_utc": "2026-12-19T18:29:17Z",
+  "burst_start_utc": "2026-12-19T18:26:55Z",
+  "p95_ms": 708,
+  "sig": "67c513e2bb3d61d7a61a3f78a1bed0bbdbde08997149b5179fd1b78ee79cc809"
+}

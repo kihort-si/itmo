@@ -1,0 +1,70 @@
+{
+  "query": "trace_id:40e4c94b36ae9b5a13bc08cb455c2ec0",
+  "built_query": "trace_id:40e4c94b36ae9b5a13bc08cb455c2ec0",
+  "used_indices": [],
+  "messages": [
+    {
+      "highlight_ranges": {},
+      "message": {
+        "trace_id": "40e4c94b36ae9b5a13bc08cb455c2ec0",
+        "gl2_accounted_message_size": 317,
+        "span_id": "efe21a5de05f3a61",
+        "gl2_remote_ip": "172.23.0.12",
+        "gl2_remote_port": 44362,
+        "streams": [
+          "000000000000000000000001"
+        ],
+        "log_level": "error",
+        "gl2_message_id": "01MA7RMS8A0006GCSTSK6KX7PF",
+        "source": "orders",
+        "message": "db connection acquire timeout",
+        "error": "timeout exceeded when trying to connect",
+        "gl2_source_input": "6b26c96109bed24c5605ea9c",
+        "path": "/orders",
+        "gl2_source_node": "a8395d0f-fe45-4267-9475-85c4d31b5759",
+        "_id": "21f2c7b4-fbd9-11f1-b70a-76b4b075f1e1",
+        "request_id": "dd8696fa-f085-4736-97a0-ff3dc83d5317",
+        "timestamp": "2026-12-19T18:22:21.450Z",
+        "ts": "2026-12-19T18:22:21.451Z"
+      },
+      "index": "graylog_0",
+      "decoration_stats": null
+    },
+    {
+      "highlight_ranges": {},
+      "message": {
+        "trace_id": "40e4c94b36ae9b5a13bc08cb455c2ec0",
+        "gl2_accounted_message_size": 315,
+        "method": "POST",
+        "span_id": "3e7858e7db0797f1",
+        "gl2_remote_ip": "172.23.0.12",
+        "gl2_remote_port": 44362,
+        "streams": [
+          "000000000000000000000001"
+        ],
+        "log_level": "info",
+        "gl2_message_id": "01MA7RMS8G0006GD48CXXKCT9V",
+        "source": "gateway",
+        "message": "request",
+        "gl2_source_input": "6b26c96109bed24c5605ea9c",
+        "duration_ms": 2009,
+        "path": "/api/checkout",
+        "user_id": 83,
+        "gl2_source_node": "a8395d0f-fe45-4267-9475-85c4d31b5759",
+        "_id": "21f2c7b5-fbd9-11f1-b70a-76b4b075f1e1",
+        "request_id": "dd8696fa-f085-4736-97a0-ff3dc83d5317",
+        "timestamp": "2026-12-19T18:22:21.456Z",
+        "ts": "2026-12-19T18:22:21.456Z",
+        "status": 503
+      },
+      "index": "graylog_0",
+      "decoration_stats": null
+    }
+  ],
+  "fields": [],
+  "time": 5,
+  "total_results": 2,
+  "from": "2026-12-19T18:20:12.000Z",
+  "to": "2026-12-19T18:23:08.000Z",
+  "decoration_stats": null
+}

@@ -1,0 +1,28 @@
+Fluent Bit v3.0.7
+* Copyright (C) 2015-2024 The Fluent Bit Authors
+* Fluent Bit is a CNCF sub-project under the umbrella of Fluentd
+* https://fluentbit.io
+
+___________.__                        __    __________.__  __          ________  
+\_   _____/|  |  __ __   ____   _____/  |_  \______   \__|/  |_  ___  _\_____  \ 
+ |    __)  |  | |  |  \_/ __ \ /    \   __\  |    |  _/  \   __\ \  \/ / _(__  < 
+ |     \   |  |_|  |  /\  ___/|   |  \  |    |    |   \  ||  |    \   / /       \
+ \___  /   |____/____/  \___  >___|  /__|    |______  /__||__|     \_/ /______  /
+     \/                     \/     \/               \/                        \/ 
+
+[2026/12/19 18:19:43] [ info] [fluent bit] version=3.0.7, commit=73e72bdf9a, pid=1
+[2026/12/19 18:19:43] [ info] [storage] ver=1.5.2, type=memory, sync=normal, checksum=off, max_chunks_up=128
+[2026/12/19 18:19:43] [ info] [cmetrics] version=0.9.1
+[2026/12/19 18:19:43] [ info] [ctraces ] version=0.5.1
+[2026/12/19 18:19:43] [ info] [input:dummy:dummy.0] initializing
+[2026/12/19 18:19:43] [ info] [input:dummy:dummy.0] storage_strategy='memory' (memory only)
+[2026/12/19 18:19:43] [ info] [sp] stream processor started
+[2026/12/19 18:19:43] [ info] [output:stdout:stdout.0] worker #0 started
+[0] dummy.0: [[946684800.000000000, {}], {"service"=>"test", "message"=>"time_probe", "ts"=>"2000-01-01T00:00:00.000Z"}]
+[2026/12/19 18:19:49] [engine] caught signal (SIGTERM)
+[2026/12/19 18:19:49] [ warn] [engine] service will shutdown in max 5 seconds
+[2026/12/19 18:19:49] [ info] [input] pausing dummy.0
+[2026/12/19 18:19:50] [ info] [engine] service has stopped (0 pending tasks)
+[2026/12/19 18:19:50] [ info] [input] pausing dummy.0
+[2026/12/19 18:19:50] [ info] [output:stdout:stdout.0] thread worker #0 stopping...
+[2026/12/19 18:19:50] [ info] [output:stdout:stdout.0] thread worker #0 stopped

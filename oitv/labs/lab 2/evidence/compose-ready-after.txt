@@ -1,0 +1,15 @@
+NAME                       IMAGE                                                   COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+lab2-cadvisor-1            gcr.io/cadvisor/cadvisor:v0.49.1                        "/usr/bin/cadvisor -…"   cadvisor            16 minutes ago   Up 16 minutes (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+lab2-fluent-bit-1          fluent/fluent-bit:3.0.7                                 "/fluent-bit/bin/flu…"   fluent-bit          4 minutes ago    Up 4 minutes              2020/tcp
+lab2-gateway-1             lab2-app:local                                          "docker-entrypoint.s…"   gateway             4 minutes ago    Up 4 minutes (healthy)    0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+lab2-graylog-1             graylog/graylog:5.2.7                                   "tini -- /docker-ent…"   graylog             21 minutes ago   Up 18 minutes (healthy)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+lab2-jaeger-1              jaegertracing/all-in-one:1.58.1                         "/go/bin/all-in-one-…"   jaeger              21 minutes ago   Up 21 minutes             0.0.0.0:16686->16686/tcp, [::]:16686->16686/tcp
+lab2-mongo-1               mongo:6.0.14                                            "docker-entrypoint.s…"   mongo               21 minutes ago   Up 21 minutes (healthy)   27017/tcp
+lab2-opensearch-1          opensearchproject/opensearch:2.12.0                     "./opensearch-docker…"   opensearch          21 minutes ago   Up 21 minutes (healthy)   9200/tcp, 9300/tcp, 9600/tcp, 9650/tcp
+lab2-orders-1              lab2-app:local                                          "docker-entrypoint.s…"   orders              4 minutes ago    Up 4 minutes (healthy)    
+lab2-payments-1            lab2-app:local                                          "docker-entrypoint.s…"   payments            4 minutes ago    Up 4 minutes (healthy)    
+lab2-postgres-1            lab2-postgres:16.4-local                                "docker-entrypoint.s…"   postgres            4 minutes ago    Up 4 minutes (healthy)    5432/tcp
+lab2-postgres-exporter-1   quay.io/prometheuscommunity/postgres-exporter:v0.15.0   "/bin/postgres_expor…"   postgres-exporter   21 minutes ago   Up 16 minutes             9187/tcp
+lab2-prometheus-1          prom/prometheus:v2.53.0                                 "/bin/prometheus --c…"   prometheus          4 minutes ago    Up 4 minutes (healthy)    0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+lab2-redis-1               redis:7.2-alpine                                        "docker-entrypoint.s…"   redis               21 minutes ago   Up 21 minutes (healthy)   6379/tcp
+lab2-redis-exporter-1      oliver006/redis_exporter:v1.62.0                        "/redis_exporter"        redis-exporter      21 minutes ago   Up 18 minutes             9121/tcp

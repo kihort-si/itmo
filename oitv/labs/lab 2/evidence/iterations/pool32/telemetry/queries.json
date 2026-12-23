@@ -1,0 +1,98 @@
+[
+  {
+    "file": "graylog_gateway_errors.json",
+    "url": "http://localhost:9000/api/search/universal/absolute?query=source%3Agateway+AND+status%3A%5B500+TO+599%5D&from=2026-12-19T18%3A20%3A12.000Z&to=2026-12-19T18%3A23%3A08.000Z&limit=10000&sort=timestamp%3Aasc"
+  },
+  {
+    "file": "trace-1.json",
+    "url": "http://localhost:16686/api/traces/47df91787ad94ae44ffa92e572226a8e"
+  },
+  {
+    "file": "graylog_trace-1.json",
+    "url": "http://localhost:9000/api/search/universal/absolute?query=trace_id%3A47df91787ad94ae44ffa92e572226a8e&from=2026-12-19T18%3A20%3A12.000Z&to=2026-12-19T18%3A23%3A08.000Z&limit=1000&sort=timestamp%3Aasc"
+  },
+  {
+    "file": "trace-2.json",
+    "url": "http://localhost:16686/api/traces/40e4c94b36ae9b5a13bc08cb455c2ec0"
+  },
+  {
+    "file": "graylog_trace-2.json",
+    "url": "http://localhost:9000/api/search/universal/absolute?query=trace_id%3A40e4c94b36ae9b5a13bc08cb455c2ec0&from=2026-12-19T18%3A20%3A12.000Z&to=2026-12-19T18%3A23%3A08.000Z&limit=1000&sort=timestamp%3Aasc"
+  },
+  {
+    "file": "trace-3.json",
+    "url": "http://localhost:16686/api/traces/050ac1cb4f57580772e6bc71eb7735ad"
+  },
+  {
+    "file": "graylog_trace-3.json",
+    "url": "http://localhost:9000/api/search/universal/absolute?query=trace_id%3A050ac1cb4f57580772e6bc71eb7735ad&from=2026-12-19T18%3A20%3A12.000Z&to=2026-12-19T18%3A23%3A08.000Z&limit=1000&sort=timestamp%3Aasc"
+  },
+  {
+    "file": "jaeger_services.json",
+    "url": "http://localhost:16686/api/services"
+  },
+  {
+    "file": "graylog_checkout_success.json",
+    "url": "http://localhost:9000/api/search/universal/absolute?query=source%3Agateway+AND+path%3A%22%2Fapi%2Fcheckout%22+AND+status%3A201&from=2026-12-19T18%3A20%3A12.000Z&to=2026-12-19T18%3A23%3A08.000Z&limit=1&sort=timestamp%3Aasc"
+  },
+  {
+    "file": "trace-success.json",
+    "url": "http://localhost:16686/api/traces/db9649591e4b671dcb365e1d5829551a"
+  },
+  {
+    "file": "prom_pool_waiting.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=db_pool_waiting%7Bjob%3D%22orders%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_pool_in_use.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=db_pool_in_use%7Bjob%3D%22orders%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_pool_max.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=db_pool_max%7Bjob%3D%22orders%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_request_rate.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=sum+by+%28service%29+%28rate%28http_requests_total%5B15s%5D%29%29&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_http_errors.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=sum+by+%28service%2Cstatus%29+%28rate%28http_requests_total%7Bstatus%3D~%225..%22%7D%5B30s%5D%29%29&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_latency_p95.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=histogram_quantile%280.95%2Csum+by+%28service%2Cle%29+%28rate%28http_request_duration_seconds_bucket%5B30s%5D%29%29%29&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_up.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=up&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_payments_queue.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=payments_queue_length&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_payments_in_flight.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=payments_in_flight&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_orders_memory.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=process_resident_memory_bytes%7Bservice%3D%22orders%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_postgres_connections.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=pg_stat_database_numbackends%7Bdatname%3D%22shop%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_redis_evictions.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=redis_evicted_keys_total&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_cgroup_memory.json",
+    "url": "http://localhost:9090/api/v1/query_range?query=container_memory_working_set_bytes%7Bjob%3D%22cadvisor%22%7D&start=1797704412.0&end=1797704588.0&step=5"
+  },
+  {
+    "file": "prom_pool_waiting_peak.json",
+    "url": "http://localhost:9090/api/v1/query?query=max_over_time%28db_pool_waiting%7Bjob%3D%22orders%22%7D%5B176s%5D%29&time=1797704588.0"
+  }
+]

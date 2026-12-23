@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"db_pool_waiting","instance":"orders:3002","job":"orders"},"value":[1797704167.445,"88"]}]}}

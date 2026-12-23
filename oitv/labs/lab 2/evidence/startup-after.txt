@@ -1,0 +1,164 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.06kB done
+#1 DONE 0.0s
+
+#2 [postgres internal] load build definition from Dockerfile
+#2 transferring dockerfile: 330B done
+#2 DONE 0.0s
+
+#3 [orders internal] load build definition from Dockerfile
+#3 transferring dockerfile: 241B done
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [postgres internal] load metadata for docker.io/library/postgres:16.4-alpine
+#5 DONE 0.2s
+
+#6 [postgres internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [postgres 1/3] FROM docker.io/library/postgres:16.4-alpine@sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c
+#7 resolve docker.io/library/postgres:16.4-alpine@sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c 0.0s done
+#7 DONE 0.0s
+
+#8 [postgres internal] load build context
+#8 transferring context: 60B done
+#8 DONE 0.0s
+
+#9 [postgres 2/3] COPY --chmod=0644 00-init.sh /docker-entrypoint-initdb.d/00-init.sh
+#9 CACHED
+
+#10 [postgres 3/3] COPY --chmod=0644 init.sql /sql/init.sql
+#10 CACHED
+
+#11 [postgres] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:6240e4e09600b5c718b17d1f8066c9c6bde1b5adbdee8ecf1677b7ceba4076e4 done
+#11 exporting config sha256:02e4aa886b8b5cf63f46a2cde2f86206b41271db0586dc1df08e85fcaca4af9d done
+#11 exporting attestation manifest sha256:fd1da28812a213f39bdf394b705c8aa91525a647523151b84d75dbf35342e817 done
+#11 exporting manifest list sha256:9744fb76d0bbd99581e2aadd8ddec493534b1cd93af46682fb0f8ff2f92a2ba0 done
+#11 naming to docker.io/library/lab2-postgres:16.4-local done
+#11 unpacking to docker.io/library/lab2-postgres:16.4-local done
+#11 DONE 0.1s
+
+#12 [postgres] resolving provenance for metadata file
+#12 DONE 0.0s
+
+#13 [orders internal] load metadata for docker.io/library/node:20-alpine
+#13 DONE 2.0s
+
+#14 [orders internal] load .dockerignore
+#14 transferring context: 53B done
+#14 DONE 0.0s
+
+#15 [orders internal] load build context
+#15 transferring context: 579B done
+#15 DONE 0.0s
+
+#16 [orders 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#16 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#16 DONE 0.0s
+
+#17 [orders 2/6] RUN apk add --no-cache tzdata
+#17 CACHED
+
+#18 [orders 3/6] WORKDIR /app
+#18 CACHED
+
+#19 [orders 4/6] COPY package.json package-lock.json ./
+#19 CACHED
+
+#20 [orders 5/6] RUN npm ci --omit=dev
+#20 CACHED
+
+#21 [orders 6/6] COPY . .
+#21 CACHED
+
+#22 [orders] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:568549fbb4e6d38bba9dab6428efaccf4303f8a36836d03c19ba1f048cf9e177 done
+#22 exporting config sha256:335ae92c8c8ef56a5f9da8704906b9a07041bc23381739168647b892cfd1d98b done
+#22 exporting attestation manifest sha256:0ce5e78daed80fd5b593e54eb6a55b4fae2e0882061378943a45a7f9f40193b6 0.0s done
+#22 exporting manifest list sha256:4c26465fb463b0993f87a9c3f1dba53c56e7d717f49abf333644747e5cf41b4a done
+#22 naming to docker.io/library/lab2-app:local done
+#22 unpacking to docker.io/library/lab2-app:local done
+#22 DONE 0.1s
+
+#23 [orders] resolving provenance for metadata file
+#23 DONE 0.0s
+ lab2-app:local  Built
+ lab2-postgres:16.4-local  Built
+ Container lab2-jaeger-1  Running
+ Container lab2-cadvisor-1  Running
+ Container lab2-mongo-1  Running
+ Container lab2-opensearch-1  Running
+ Container lab2-redis-1  Running
+ Container lab2-prometheus-1  Running
+ Container lab2-graylog-1  Running
+ Container lab2-payments-1  Recreate
+ Container lab2-fluent-bit-1  Running
+ Container lab2-postgres-1  Recreate
+ Container lab2-redis-exporter-1  Running
+ Container lab2-payments-1  Recreated
+ Container lab2-postgres-1  Recreated
+ Container lab2-postgres-exporter-1  Running
+ Container lab2-orders-1  Recreate
+ Container lab2-orders-1  Recreated
+ Container lab2-gateway-1  Recreate
+ Container lab2-gateway-1  Recreated
+ Container lab2-payments-1  Starting
+ Container lab2-postgres-1  Starting
+ Container lab2-redis-1  Waiting
+ Container lab2-mongo-1  Waiting
+ Container lab2-opensearch-1  Waiting
+ Container lab2-payments-1  Started
+ Container lab2-postgres-1  Started
+ Container lab2-postgres-1  Waiting
+ Container lab2-postgres-1  Waiting
+ Container lab2-redis-1  Waiting
+ Container lab2-opensearch-1  Healthy
+ Container lab2-redis-1  Healthy
+ Container lab2-mongo-1  Healthy
+ Container lab2-redis-1  Healthy
+ Container lab2-postgres-1  Healthy
+ Container lab2-postgres-1  Healthy
+ Container lab2-orders-1  Starting
+ Container lab2-orders-1  Started
+ Container lab2-orders-1  Waiting
+ Container lab2-orders-1  Healthy
+ Container lab2-gateway-1  Starting
+ Container lab2-gateway-1  Started
+ Container lab2-prometheus-1  Waiting
+ Container lab2-postgres-exporter-1  Waiting
+ Container lab2-opensearch-1  Waiting
+ Container lab2-mongo-1  Waiting
+ Container lab2-redis-1  Waiting
+ Container lab2-cadvisor-1  Waiting
+ Container lab2-fluent-bit-1  Waiting
+ Container lab2-jaeger-1  Waiting
+ Container lab2-redis-exporter-1  Waiting
+ Container lab2-orders-1  Waiting
+ Container lab2-graylog-1  Waiting
+ Container lab2-payments-1  Waiting
+ Container lab2-postgres-1  Waiting
+ Container lab2-gateway-1  Waiting
+ Container lab2-postgres-1  Healthy
+ Container lab2-fluent-bit-1  Healthy
+ Container lab2-graylog-1  Healthy
+ Container lab2-prometheus-1  Healthy
+ Container lab2-orders-1  Healthy
+ Container lab2-payments-1  Healthy
+ Container lab2-mongo-1  Healthy
+ Container lab2-opensearch-1  Healthy
+ Container lab2-redis-exporter-1  Healthy
+ Container lab2-jaeger-1  Healthy
+ Container lab2-cadvisor-1  Healthy
+ Container lab2-redis-1  Healthy
+ Container lab2-postgres-exporter-1  Healthy
+ Container lab2-gateway-1  Healthy
+Ожидание Graylog
+Вход GELF уже существует
+Стенд готов. Адреса интерфейсов: см. variant.md

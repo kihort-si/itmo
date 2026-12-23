@@ -1,0 +1,132 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 562B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 241B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 53B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 579B done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#6 DONE 0.0s
+
+#7 [2/6] RUN apk add --no-cache tzdata
+#7 CACHED
+
+#8 [4/6] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [3/6] WORKDIR /app
+#9 CACHED
+
+#10 [5/6] RUN npm ci --omit=dev
+#10 CACHED
+
+#11 [6/6] COPY . .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:568549fbb4e6d38bba9dab6428efaccf4303f8a36836d03c19ba1f048cf9e177 done
+#12 exporting config sha256:335ae92c8c8ef56a5f9da8704906b9a07041bc23381739168647b892cfd1d98b done
+#12 exporting attestation manifest sha256:09eb8f41092ebaa0a44acf61db731f7f7e39bde1d8ffb838fa7f6f8ba44bd620 0.0s done
+#12 exporting manifest list sha256:fa6e6d4c98611cb632c9bfe705f79a3e21722514f20b24662e7671938a86ea93 0.1s done
+#12 naming to docker.io/library/lab2-app:local
+#12 naming to docker.io/library/lab2-app:local done
+#12 unpacking to docker.io/library/lab2-app:local
+#12 unpacking to docker.io/library/lab2-app:local 0.8s done
+#12 DONE 1.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ lab2-app:local  Built
+ Network lab2_default  Creating
+ Network lab2_default  Created
+ Volume lab2_applogs  Creating
+ Volume lab2_applogs  Created
+ Container lab2-prometheus-1  Creating
+ Container lab2-redis-1  Creating
+ Container lab2-opensearch-1  Creating
+ Container lab2-cadvisor-1  Creating
+ Container lab2-payments-1  Creating
+ Container lab2-postgres-1  Creating
+ Container lab2-jaeger-1  Creating
+ Container lab2-mongo-1  Creating
+ Container lab2-opensearch-1  Created
+ Container lab2-cadvisor-1  Created
+ Container lab2-payments-1  Created
+ Container lab2-jaeger-1  Created
+ Container lab2-prometheus-1  Created
+ Container lab2-mongo-1  Created
+ Container lab2-graylog-1  Creating
+ Container lab2-postgres-1  Created
+ Container lab2-redis-1  Created
+ Container lab2-postgres-exporter-1  Creating
+ Container lab2-orders-1  Creating
+ Container lab2-redis-exporter-1  Creating
+ Container lab2-redis-exporter-1  Created
+ Container lab2-postgres-exporter-1  Created
+ Container lab2-orders-1  Created
+ Container lab2-gateway-1  Creating
+ Container lab2-graylog-1  Created
+ Container lab2-fluent-bit-1  Creating
+ Container lab2-gateway-1  Created
+ Container lab2-fluent-bit-1  Created
+ Container lab2-jaeger-1  Starting
+ Container lab2-mongo-1  Starting
+ Container lab2-cadvisor-1  Starting
+ Container lab2-redis-1  Starting
+ Container lab2-postgres-1  Starting
+ Container lab2-prometheus-1  Starting
+ Container lab2-opensearch-1  Starting
+ Container lab2-payments-1  Starting
+ Container lab2-mongo-1  Started
+ Container lab2-redis-1  Started
+ Container lab2-redis-1  Waiting
+ Container lab2-payments-1  Started
+ Container lab2-opensearch-1  Started
+ Container lab2-mongo-1  Waiting
+ Container lab2-opensearch-1  Waiting
+ Container lab2-jaeger-1  Started
+ Container lab2-redis-1  Healthy
+ Container lab2-redis-exporter-1  Starting
+ Container lab2-mongo-1  Healthy
+ Container lab2-opensearch-1  Healthy
+ Container lab2-graylog-1  Starting
+ Container lab2-prometheus-1  Started
+ Container lab2-postgres-1  Started
+ Container lab2-redis-1  Waiting
+ Container lab2-postgres-1  Waiting
+ Container lab2-postgres-1  Waiting
+ Container lab2-graylog-1  Started
+ Container lab2-fluent-bit-1  Starting
+ Container lab2-redis-exporter-1  Started
+ Container lab2-cadvisor-1  Started
+ Container lab2-fluent-bit-1  Started
+ Container lab2-redis-1  Healthy
+ Container lab2-postgres-1  Error
+ Container lab2-postgres-1  Error
+dependency failed to start: container lab2-postgres-1 exited (126)
+Стенд не поднялся. Диагностика: docker compose ps; docker compose logs <сервис>
+NAME                    IMAGE                                 COMMAND                  SERVICE          CREATED         STATUS                            PORTS
+lab2-cadvisor-1         gcr.io/cadvisor/cadvisor:v0.49.1      "/usr/bin/cadvisor -…"   cadvisor         2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+lab2-fluent-bit-1       fluent/fluent-bit:3.0.7               "/fluent-bit/bin/flu…"   fluent-bit       2 minutes ago   Up 2 seconds                      2020/tcp
+lab2-graylog-1          graylog/graylog:5.2.7                 "tini -- /docker-ent…"   graylog          2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+lab2-jaeger-1           jaegertracing/all-in-one:1.58.1       "/go/bin/all-in-one-…"   jaeger           2 minutes ago   Up 2 minutes                      0.0.0.0:16686->16686/tcp, [::]:16686->16686/tcp
+lab2-mongo-1            mongo:6.0.14                          "docker-entrypoint.s…"   mongo            2 minutes ago   Up 2 minutes (healthy)            27017/tcp
+lab2-opensearch-1       opensearchproject/opensearch:2.12.0   "./opensearch-docker…"   opensearch       2 minutes ago   Up 2 minutes (healthy)            9200/tcp, 9300/tcp, 9600/tcp, 9650/tcp
+lab2-payments-1         lab2-app:local                        "docker-entrypoint.s…"   payments         2 minutes ago   Up 2 minutes (healthy)            
+lab2-prometheus-1       prom/prometheus:v2.53.0               "/bin/prometheus --c…"   prometheus       2 minutes ago   Up 2 seconds (health: starting)   0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+lab2-redis-1            redis:7.2-alpine                      "docker-entrypoint.s…"   redis            2 minutes ago   Up 2 minutes (healthy)            6379/tcp
+lab2-redis-exporter-1   oliver006/redis_exporter:v1.62.0      "/redis_exporter"        redis-exporter   2 minutes ago   Up 2 seconds                      9121/tcp

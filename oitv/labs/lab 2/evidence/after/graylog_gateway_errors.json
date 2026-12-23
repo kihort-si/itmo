@@ -1,0 +1,12 @@
+{
+  "query": "source:gateway AND status:[500 TO 599]",
+  "built_query": "source:gateway AND status:[500 TO 599]",
+  "used_indices": [],
+  "messages": [],
+  "fields": [],
+  "time": 17,
+  "total_results": 0,
+  "from": "2026-12-19T18:26:31.000Z",
+  "to": "2026-12-19T18:29:27.000Z",
+  "decoration_stats": null
+}

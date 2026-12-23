@@ -1,0 +1,22 @@
+{
+  "loadgen_unchanged": true,
+  "loadgen_sha256": "fe7176b159c0cf99f3abfee1c6ffea0d09fcb719ae4ab2adae43eabdd889f46f",
+  "profile_unchanged_keys": [
+    "RUN_SEED",
+    "USERS",
+    "BASE_RPS",
+    "BURST_RPS",
+    "WARMUP_REQ",
+    "BURST_REQ",
+    "TAIL_REQ",
+    "ORDERS_MEM_LIMIT_MB",
+    "PAYMENTS_RETRY_MAX",
+    "PAYMENTS_TIMEOUT_MS",
+    "DB_ROWS"
+  ],
+  "same_seed_tag": true,
+  "loadgen_file_sha256": {
+    "loadgen_result.json": "298b6e988578a395a31e442a265b3e9a2e9fc1827585822e2c53c22bbacbb344",
+    "loadgen_after.json": "3dfc313df4b26c39beebdfaa2958900a96eb110e4d6437ffa8d1902ae3e6f876"
+  }
+}

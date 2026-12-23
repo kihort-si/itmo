@@ -1,0 +1,21 @@
+groups:
+  - name: lab2.orders
+    rules:
+      - alert: OrdersConnectionPoolSaturated
+        expr: |
+          db_pool_waiting{job="orders"} > 0
+          and on (job, instance)
+          (db_pool_in_use{job="orders"} / db_pool_max{job="orders"} >= 0.9)
+        for: 5s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Orders: очередь при заполненном пуле PostgreSQL"
+          description: "{{ $labels.instance }}: ожидают {{ $value }} запросов"
+      - alert: GatewayServerErrors
+        expr: sum(rate(http_requests_total{service="gateway",status=~"5.."}[30s])) > 0.1
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Gateway: более 0.1 ответов 5xx в секунду"

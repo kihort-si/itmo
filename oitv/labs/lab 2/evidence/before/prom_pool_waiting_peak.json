@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "instance": "orders:3002",
+          "job": "orders"
+        },
+        "value": [
+          1797704288,
+          "104"
+        ]
+      }
+    ]
+  }
+}

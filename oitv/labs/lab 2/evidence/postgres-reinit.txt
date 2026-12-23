@@ -1,0 +1,4 @@
+ Container lab2-postgres-1  Recreate
+ Container lab2-postgres-1  Recreated
+ Container lab2-postgres-1  Starting
+ Container lab2-postgres-1  Started
